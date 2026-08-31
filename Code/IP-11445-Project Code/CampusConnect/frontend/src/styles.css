@@ -1,0 +1,165 @@
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow-y: scroll; /* Always show scrollbar track to prevent layout shift */
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background-color: #f4f6f9;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Hide scrollbar chrome but keep functionality */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* ============================================
+   BUTTON OVERRIDES – icon + text alignment
+   ============================================ */
+button,
+a.btn-primary,
+a.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+svg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.btn-primary {
+  padding: 8px 16px;
+  background-color: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.btn-primary:hover { background-color: #1d4ed8; }
+
+.btn-secondary {
+  padding: 8px 16px;
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.btn-secondary:hover { background-color: #f9fafb; }
+
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+
+/* ============================================
+   FORM INPUTS – consistent styling
+   ============================================ */
+input[type='text']:not([class]),
+input[type='email']:not([class]),
+input[type='password']:not([class]),
+textarea:not([class]),
+select:not([class]) {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:not([class]):focus,
+textarea:not([class]):focus,
+select:not([class]):focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* ============================================
+   LINK DEFAULTS
+   ============================================ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   TOAST CONTAINER Z-INDEX SAFETY
+   ============================================ */
+[data-sonner-toaster],
+[data-hot-toast] {
+  z-index: 9999 !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-bg: #f4f6f9;
+  --color-card: #ffffff;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --navbar-height: 60px;
+}
+
+.bg-background { background-color: var(--color-bg); }
+.text-primary { color: var(--color-primary); }
+.bg-primary { background-color: var(--color-primary); }
+.text-primary-foreground { color: #ffffff; }
+.text-muted-foreground { color: var(--color-muted); }
